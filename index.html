@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Илья Мечников — Рыцарь иммунитета</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Rajdhani:wght@300;400;600&family=Space+Mono:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --gold: #c9a84c;
+        --gold2: #e8c97a;
+        --dim: #8a7340;
+        --red: #b84040;
+        --bg: #060608;
+        --bg2: #0d0d12;
+        --bg3: #111118;
+        --text: #e8e4d8;
+        --muted: #7a7568;
+        --border: rgba(201, 168, 76, 0.18);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Rajdhani", sans-serif;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* Custom cursor */
+      #cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 18px;
+        height: 18px;
+        border: 1.5px solid var(--gold);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.2s,
+          height 0.2s,
+          border-color 0.2s;
+        mix-blend-mode: difference;
+      }
+      #cursor.big {
+        width: 40px;
+        height: 40px;
+        border-color: var(--gold2);
+      }
+
+      /* Noise overlay */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 1000;
+        opacity: 0.4;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 3rem;
+        background: linear-gradient(
+          to bottom,
+          rgba(6, 6, 8, 0.95),
+          transparent
+        );
+        backdrop-filter: blur(6px);
+      }
+      .nav-logo {
+        font-family: "Space Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--dim);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .nav-dots {
+        display: flex;
+        gap: 1.5rem;
+      }
+      .nav-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--muted);
+        cursor: pointer;
+        transition:
+          background 0.3s,
+          transform 0.3s;
+      }
+      .nav-dot.active,
+      .nav-dot:hover {
+        background: var(--gold);
+        transform: scale(1.5);
+      }
+
+      /* HERO */
+      #hero {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 50% 40%,
+            rgba(90, 60, 10, 0.22) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 40% 40% at 80% 80%,
+            rgba(184, 64, 64, 0.08) 0%,
+            transparent 60%
+          );
+      }
+
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(201, 168, 76, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(201, 168, 76, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: radial-gradient(
+          ellipse 80% 80% at 50% 50%,
+          black 0%,
+          transparent 80%
+        );
+      }
+
+      .hero-content {
+        position: relative;
+        text-align: center;
+        animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .hero-eyebrow {
+        font-family: "Space Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--gold);
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: fadeUp 1s 0.3s forwards;
+      }
+
+      .hero-name {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3.5rem, 10vw, 9rem);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+        background: linear-gradient(
+          135deg,
+          #fff 30%,
+          var(--gold2) 70%,
+          var(--gold) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        opacity: 0;
+        animation: fadeUp 1s 0.5s forwards;
+      }
+
+      .hero-sub {
+        font-size: 1.1rem;
+        color: var(--muted);
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        margin-top: 1.5rem;
+        opacity: 0;
+        animation: fadeUp 1s 0.8s forwards;
+      }
+
+      .hero-years {
+        font-family: "Space Mono", monospace;
+        font-size: 0.8rem;
+        color: var(--gold);
+        letter-spacing: 0.3em;
+        margin-top: 1rem;
+        opacity: 0;
+        animation: fadeUp 1s 1s forwards;
+      }
+
+      .hero-scroll {
+        position: absolute;
+        bottom: 3rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        opacity: 0;
+        animation: fadeUp 1s 1.4s forwards;
+      }
+      .scroll-line {
+        width: 1px;
+        height: 50px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        animation: scrollPulse 2s ease-in-out infinite;
+      }
+      .scroll-label {
+        font-family: "Space Mono", monospace;
+        font-size: 0.55rem;
+        letter-spacing: 0.3em;
+        color: var(--dim);
+        text-transform: uppercase;
+      }
+
+      /* SECTIONS */
+      section {
+        position: relative;
+        padding: 8rem 0;
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 3rem;
+      }
+
+      /* SECTION HEADER */
+      .sec-header {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        margin-bottom: 4rem;
+      }
+      .sec-num {
+        font-family: "Space Mono", monospace;
+        font-size: 0.6rem;
+        color: var(--gold);
+        letter-spacing: 0.3em;
+        writing-mode: vertical-rl;
+        text-transform: uppercase;
+      }
+      .sec-line {
+        width: 1px;
+        height: 60px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+      }
+      .sec-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        font-weight: 700;
+        line-height: 1;
+        background: linear-gradient(135deg, #fff 40%, var(--gold2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* TIMELINE */
+      .timeline {
+        position: relative;
+        padding-left: 3rem;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--gold) 10%,
+          var(--gold) 90%,
+          transparent
+        );
+      }
+      .tl-item {
+        position: relative;
+        padding: 0 0 3.5rem 2.5rem;
+        opacity: 0;
+        transform: translateX(-20px);
+        transition:
+          opacity 0.7s,
+          transform 0.7s;
+      }
+      .tl-item.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .tl-dot {
+        position: absolute;
+        left: -5px;
+        top: 6px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1.5px solid var(--gold);
+        background: var(--bg);
+      }
+      .tl-dot::after {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        border-radius: 50%;
+        background: var(--gold);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .tl-item.visible .tl-dot::after {
+        opacity: 1;
+      }
+      .tl-year {
+        font-family: "Space Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--gold);
+        letter-spacing: 0.2em;
+        margin-bottom: 0.5rem;
+      }
+      .tl-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.6rem;
+      }
+      .tl-body {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--muted);
+        max-width: 650px;
+      }
+      .tl-tag {
+        display: inline-block;
+        margin-top: 0.7rem;
+        padding: 0.2rem 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        font-family: "Space Mono", monospace;
+        font-size: 0.55rem;
+        letter-spacing: 0.15em;
+        color: var(--dim);
+        text-transform: uppercase;
+      }
+
+      /* BIG QUOTE */
+      .big-quote {
+        position: relative;
+        padding: 5rem 0;
+        text-align: center;
+        overflow: hidden;
+      }
+      .big-quote::before {
+        content: '"';
+        position: absolute;
+        top: -2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: "Playfair Display", serif;
+        font-size: 20rem;
+        color: rgba(201, 168, 76, 0.05);
+        line-height: 1;
+        pointer-events: none;
+      }
+      .big-quote-text {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.3rem, 2.5vw, 2rem);
+        font-style: italic;
+        line-height: 1.6;
+        color: #c8c2b0;
+        max-width: 800px;
+        margin: 0 auto 1.5rem;
+        position: relative;
+      }
+      .big-quote-attr {
+        font-family: "Space Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.3em;
+        color: var(--dim);
+        text-transform: uppercase;
+      }
+
+      /* DISCOVERY GRID */
+      .disc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .disc-card {
+        background: var(--bg2);
+        padding: 2.5rem 2rem;
+        position: relative;
+        overflow: hidden;
+        transition: background 0.4s;
+      }
+      .disc-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        transform: scaleX(0);
+        transition: transform 0.5s;
+      }
+      .disc-card:hover {
+        background: var(--bg3);
+      }
+      .disc-card:hover::before {
+        transform: scaleX(1);
+      }
+      .disc-icon {
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.3rem;
+        position: relative;
+      }
+      .disc-num {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        font-family: "Space Mono", monospace;
+        font-size: 0.5rem;
+        color: var(--gold);
+        background: var(--bg2);
+        padding: 2px 4px;
+        border: 1px solid var(--border);
+      }
+      .disc-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        color: #fff;
+        margin-bottom: 0.8rem;
+      }
+      .disc-body {
+        font-size: 0.95rem;
+        line-height: 1.75;
+        color: var(--muted);
+      }
+      .disc-year {
+        margin-top: 1rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.6rem;
+        color: var(--gold);
+        letter-spacing: 0.2em;
+      }
+
+      /* STATS ROW */
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--border);
+        margin: 4rem 0;
+        border: 1px solid var(--border);
+      }
+      @media (max-width: 700px) {
+        .stats-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .stat-box {
+        background: var(--bg2);
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #fff, var(--gold2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+      }
+      .stat-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      /* PHAGOCYTOSIS DIAGRAM */
+      .phago-diagram {
+        position: relative;
+        height: 340px;
+        margin: 3rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cell {
+        position: absolute;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .cell-main {
+        width: 180px;
+        height: 180px;
+        border: 1.5px solid var(--gold);
+        background: radial-gradient(
+          circle,
+          rgba(201, 168, 76, 0.08),
+          transparent
+        );
+        animation: pulse 3s ease-in-out infinite;
+      }
+      .cell-label {
+        font-family: "Space Mono", monospace;
+        font-size: 0.6rem;
+        color: var(--gold);
+        letter-spacing: 0.15em;
+        text-align: center;
+        line-height: 1.5;
+      }
+      .bacteria {
+        width: 30px;
+        height: 14px;
+        border-radius: 50%;
+        background: rgba(184, 64, 64, 0.6);
+        border: 1px solid rgba(184, 64, 64, 0.8);
+        position: absolute;
+        animation: bacteriaFloat 4s ease-in-out infinite;
+      }
+      .bacteria:nth-child(2) {
+        animation-delay: -1s;
+      }
+      .bacteria:nth-child(3) {
+        animation-delay: -2s;
+      }
+      .bacteria:nth-child(4) {
+        animation-delay: -0.5s;
+      }
+      .bacteria:nth-child(5) {
+        animation-delay: -1.5s;
+      }
+      .arrow-anim {
+        position: absolute;
+        width: 2px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        animation: arrowFade 2s ease-in-out infinite;
+      }
+
+      /* AWARDS */
+      .award-box {
+        border: 1px solid var(--border);
+        padding: 3rem;
+        position: relative;
+        background: var(--bg2);
+        margin: 2rem 0;
+      }
+      .award-box::before,
+      .award-box::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-color: var(--gold);
+        border-style: solid;
+      }
+      .award-box::before {
+        top: -1px;
+        left: -1px;
+        border-width: 1px 0 0 1px;
+      }
+      .award-box::after {
+        bottom: -1px;
+        right: -1px;
+        border-width: 0 1px 1px 0;
+      }
+      .award-label {
+        font-family: "Space Mono", monospace;
+        font-size: 0.55rem;
+        letter-spacing: 0.35em;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+      .award-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1rem;
+      }
+      .award-body {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+
+      /* TWO COL */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+      @media (max-width: 700px) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* PORTRAIT PLACEHOLDER */
+      .portrait-frame {
+        position: relative;
+        aspect-ratio: 3/4;
+        max-width: 340px;
+      }
+      .portrait-frame::before {
+        content: "";
+        position: absolute;
+        inset: -12px;
+        border: 1px solid var(--border);
+        z-index: -1;
+      }
+      .portrait-frame::after {
+        content: "";
+        position: absolute;
+        inset: -24px;
+        border: 1px solid rgba(201, 168, 76, 0.07);
+        z-index: -1;
+      }
+      .portrait-inner {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(145deg, #1a1408, #0d0d12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .portrait-inner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 60% 80% at 50% 30%,
+          rgba(201, 168, 76, 0.12),
+          transparent
+        );
+      }
+      .portrait-silhouette {
+        font-size: 8rem;
+        opacity: 0.15;
+        filter: grayscale(1);
+      }
+      .portrait-text {
+        position: absolute;
+        bottom: 1.5rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.55rem;
+        color: var(--dim);
+        letter-spacing: 0.2em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      /* LEGACY */
+      .legacy-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        border: 1px solid var(--border);
+      }
+      .legacy-list li {
+        padding: 1.5rem 2rem;
+        background: var(--bg2);
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        transition: background 0.3s;
+        opacity: 0;
+        transform: translateX(20px);
+        transition:
+          opacity 0.5s,
+          transform 0.5s,
+          background 0.3s;
+      }
+      .legacy-list li.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .legacy-list li:hover {
+        background: var(--bg3);
+      }
+      .legacy-num {
+        font-family: "Space Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--gold);
+        min-width: 2.5rem;
+        margin-top: 0.2rem;
+      }
+      .legacy-text {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      .legacy-text strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* DIVIDER */
+      .divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--gold) 30%,
+          var(--gold) 70%,
+          transparent
+        );
+        margin: 2rem 0;
+        opacity: 0.3;
+      }
+
+      /* CLOSING */
+      #closing {
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      #closing::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 60% 60% at 50% 50%,
+          rgba(90, 60, 10, 0.2),
+          transparent
+        );
+      }
+      .closing-text {
+        position: relative;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.4rem, 3vw, 2.5rem);
+        font-style: italic;
+        color: #c8c2b0;
+        max-width: 750px;
+        line-height: 1.6;
+      }
+      .closing-sig {
+        margin-top: 2rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.3em;
+        color: var(--dim);
+        text-transform: uppercase;
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 3rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .footer-left {
+        font-family: "Space Mono", monospace;
+        font-size: 0.55rem;
+        color: var(--muted);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .footer-right {
+        font-family: "Playfair Display", serif;
+        font-size: 1rem;
+        font-style: italic;
+        color: var(--dim);
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes scrollPulse {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scaleY(0.8);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1);
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(201, 168, 76, 0);
+        }
+        50% {
+          transform: scale(1.03);
+          box-shadow: 0 0 40px rgba(201, 168, 76, 0.1);
+        }
+      }
+      @keyframes bacteriaFloat {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+          transform: translate(15px, -10px) rotate(20deg);
+        }
+        66% {
+          transform: translate(-10px, 8px) rotate(-15deg);
+        }
+      }
+      @keyframes arrowFade {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.8;
+        }
+      }
+      @keyframes scanline {
+        from {
+          transform: translateY(-100%);
+        }
+        to {
+          transform: translateY(100vh);
+        }
+      }
+
+      /* Highlight text */
+      .hl {
+        color: var(--gold2);
+      }
+      .hl-red {
+        color: #d4837a;
+      }
+
+      /* PROGRESS BAR */
+      #progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        background: linear-gradient(to right, var(--gold), var(--gold2));
+        z-index: 9998;
+        transition: width 0.1s;
+      }
+
+      /* Particle canvas */
+      #particles {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cursor"></div>
+    <div id="progress"></div>
+    <canvas id="particles"></canvas>
+
+    <nav>
+      <div class="nav-logo">И. И. Мечников — 1845 / 1916</div>
+      <div class="nav-dots">
+        <div class="nav-dot" data-target="hero" title="Начало"></div>
+        <div class="nav-dot" data-target="bio" title="Биография"></div>
+        <div class="nav-dot" data-target="science" title="Открытия"></div>
+        <div class="nav-dot" data-target="fagocytosis" title="Фагоцитоз"></div>
+        <div
+          class="nav-dot"
+          data-target="awards"
+          title="Нобелевская премия"
+        ></div>
+        <div class="nav-dot" data-target="legacy" title="Наследие"></div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" style="opacity: 1; transform: none; padding: 0">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          Биология · Иммунология · Нобелевская премия
+        </div>
+        <div class="hero-name">Илья<br />Мечников</div>
+        <div class="hero-sub">Отец иммунологии</div>
+        <div class="hero-years">1845 — 1916</div>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-label">Прокрутить</div>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- BIO -->
+    <section id="bio">
+      <div class="container">
+        <div class="sec-header">
+          <div class="sec-num">01</div>
+          <div class="sec-line"></div>
+          <div class="sec-title">Жизнь учёного</div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="portrait-frame">
+              <div class="portrait-inner">
+                <div class="portrait-silhouette">
+                  <img src="./foto_1_illya_mechnikov.jpg" alt="" />
+                </div>
+                <div class="portrait-text">
+                  Илья Ильич Мечников<br />1845 — 1916
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p
+              style="
+                font-size: 1.1rem;
+                line-height: 1.85;
+                color: var(--muted);
+                margin-bottom: 1.5rem;
+              "
+            >
+              Илья Ильич Мечников родился
+              <span class="hl">15 мая 1845 года</span> в селе Ивановка
+              Харьковской губернии в семье офицера гвардии. С самого детства он
+              проявлял исключительный интерес к естественным наукам,
+              самостоятельно проводя опыты и собирая коллекции насекомых.
+            </p>
+            <p
+              style="
+                font-size: 1.1rem;
+                line-height: 1.85;
+                color: var(--muted);
+                margin-bottom: 1.5rem;
+              "
+            >
+              В <span class="hl">16 лет</span> он поступил в Харьковский
+              университет, где прошёл двухлетний курс за один год. Жажда знаний
+              привела его в Германию, где он работал под руководством великих
+              зоологов Рудольфа Лейкарта и Карла Зибольда.
+            </p>
+
+            <p
+              style="font-size: 1.1rem; line-height: 1.85; color: var(--muted)"
+            >
+              В 1888 году великий <span class="hl">Луи Пастер</span> пригласил
+              Мечникова в свой институт в Париже, где учёный проработал до конца
+              жизни, совершив главные открытия своей карьеры.
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-row" style="margin-top: 5rem">
+          <div class="stat-box">
+            <div class="stat-num" data-count="71">0</div>
+            <div class="stat-label">Лет жизни</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-count="1908">0</div>
+            <div class="stat-label">Год Нобелевской премии</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">~500</div>
+            <div class="stat-label">Научных публикаций</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">28</div>
+            <div class="stat-label">Лет в институте Пастера</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" style="background: var(--bg2)">
+      <div class="container">
+        <div class="sec-header">
+          <div class="sec-num">02</div>
+          <div class="sec-line"></div>
+          <div class="sec-title">Хронология</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">1845</div>
+            <div class="tl-title">Рождение</div>
+            <div class="tl-body">
+              Илья Мечников родился в Ивановке (ныне Харьковская область,
+              Украина) в семье гвардейского офицера Ильи Ивановича Мечникова и
+              Эмилии Мечниковой, урождённой Невахович. Мать была дочерью
+              еврейского писателя Льва Невахóвича.
+            </div>
+            <div class="tl-tag">Харьковская губерния, Российская империя</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">1862</div>
+            <div class="tl-title">Харьковский университет</div>
+            <div class="tl-body">
+              Поступил на естественное отделение физико-математического
+              факультета. Курс, рассчитанный на четыре года, он прошёл за два.
+              Уже в студенческие годы опубликовал ряд зоологических работ
+              высокого уровня.
+            </div>
+            <div class="tl-tag">Образование</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">1864–1867</div>
+            <div class="tl-title">Германия и Неаполь</div>
+            <div class="tl-body">
+              Стажировки у Лейкарта в Гисене, Зибольда в Мюнхене. В Гельголанде
+              и Неаполе он изучал беспозвоночных морских животных, исследуя их
+              эмбриональное развитие — это заложило фундамент его будущих
+              революционных открытий в биологии.
+            </div>
+            <div class="tl-tag">Зоология / Эмбриология</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">1870</div>
+            <div class="tl-title">Профессор Одесского университета</div>
+            <div class="tl-body">
+              Возглавил кафедру зоологии в Новороссийском (Одесском)
+              университете. В этот период установил блестящие отношения с
+              коллегой Александром Ковалевским, совместно разрабатывая концепцию
+              зародышевых листков у беспозвоночных.
+            </div>
+            <div class="tl-tag">Педагогика / Наука</div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">1888</div>
+            <div class="tl-title">Институт Пастера, Париж</div>
+            <div class="tl-body">
+              Луи Пастер лично пригласил Мечникова возглавить лабораторию нового
+              института. Здесь Мечников развил теорию клеточного иммунитета,
+              исследовал туберкулёз, холеру, сифилис. Парижский период стал
+              наиболее плодотворным в его карьере.
+            </div>
+            <div class="tl-tag">Иммунология / Бактериология</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">1892–1903</div>
+            <div class="tl-title">Теория старения и кисломолочные бактерии</div>
+            <div class="tl-body">
+              Мечников разработал концепцию ортобиоза («правильной жизни»),
+              утверждая, что кишечные гнилостные бактерии ускоряют старение. Он
+              предложил употреблять кисломолочные продукты с
+              <em>Lactobacillus bulgaricus</em> для подавления вредной флоры —
+              за 120 лет до появления термина «пробиотики».
+            </div>
+            <div class="tl-tag">Геронтология / Пробиотики</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">1908</div>
+            <div class="tl-title">
+              Нобелевская премия по физиологии и медицине
+            </div>
+            <div class="tl-body">
+              Совместно с Паулем Эрлихом Мечников получил высшую научную награду
+              мира — за открытие механизмов иммунитета. Это подтвердило:
+              клеточная теория иммунитета была верна, несмотря на десятилетия
+              скептицизма со стороны «гуморальных» оппонентов.
+            </div>
+            <div class="tl-tag">Нобелевский комитет, Стокгольм</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">1916</div>
+            <div class="tl-title">Уход из жизни</div>
+            <div class="tl-body">
+              Илья Мечников скончался 15 июля 1916 года в Париже от сердечной
+              недостаточности. Его последние годы были посвящены исследованиям
+              старения и изучению роли микробиома. Тело было кремировано, а прах
+              хранится в библиотеке Института Пастера.
+            </div>
+            <div class="tl-tag">Париж, Франция</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCIENCE / DISCOVERIES -->
+    <section id="science" style="background: var(--bg2)">
+      <div class="container">
+        <div class="sec-header">
+          <div class="sec-num">03</div>
+          <div class="sec-line"></div>
+          <div class="sec-title">Научные открытия</div>
+        </div>
+        <div class="disc-grid">
+          <div class="disc-card">
+            <div class="disc-icon">🦠<span class="disc-num">01</span></div>
+            <div class="disc-title">Теория фагоцитоза</div>
+            <div class="disc-body">
+              Мечников установил, что специализированные клетки — фагоциты —
+              активно атакуют, поглощают и уничтожают бактерии и другие
+              чужеродные частицы. Это стало первым объяснением клеточного
+              иммунитета.
+            </div>
+            <div class="disc-year">1882 · Мессина</div>
+          </div>
+          <div class="disc-card">
+            <div class="disc-icon">⚔️<span class="disc-num">02</span></div>
+            <div class="disc-title">Клеточный иммунитет</div>
+            <div class="disc-body">
+              Мечников противопоставил свою теорию «гуморальной» теории Эрлиха,
+              утверждая, что ключевую роль в защите организма играют клетки
+              крови, а не только антитела в плазме. История показала: оба
+              механизма реальны и взаимодополняют друг друга.
+            </div>
+            <div class="disc-year">1883–1900</div>
+          </div>
+          <div class="disc-card">
+            <div class="disc-icon">🦑<span class="disc-num">03</span></div>
+            <div class="disc-title">Зародышевые листки беспозвоночных</div>
+            <div class="disc-body">
+              Совместно с Ковалевским Мечников доказал, что у беспозвоночных
+              животных тоже есть зародышевые листки — экто- и энтодерма, — как и
+              у позвоночных. Это революционизировало эволюционную биологию и
+              эмбриологию.
+            </div>
+            <div class="disc-year">1865–1871</div>
+          </div>
+          <div class="disc-card">
+            <div class="disc-icon">🥛<span class="disc-num">04</span></div>
+            <div class="disc-title">Пробиотики и долголетие</div>
+            <div class="disc-body">
+              Мечников первым связал употребление кисломолочных продуктов с
+              долголетием и здоровьем кишечника. Он популяризировал болгарский
+              йогурт и ввёл понятие о «полезных бактериях» — предтечу
+              современной науки о микробиоме.
+            </div>
+            <div class="disc-year">1903–1908</div>
+          </div>
+          <div class="disc-card">
+            <div class="disc-icon">⏳<span class="disc-num">05</span></div>
+            <div class="disc-title">Теория старения</div>
+            <div class="disc-body">
+              В книге «Этюды о природе человека» и «Этюды оптимизма» Мечников
+              предложил, что старение — следствие отравления организма
+              продуктами жизнедеятельности кишечных бактерий. Концепция
+              «дисгармоний природы» и «ортобиоза» стала основой геронтологии.
+            </div>
+            <div class="disc-year">1903–1907</div>
+          </div>
+          <div class="disc-card">
+            <div class="disc-icon">🔬<span class="disc-num">06</span></div>
+            <div class="disc-title">Исследования сифилиса и туберкулёза</div>
+            <div class="disc-body">
+              В Институте Пастера Мечников проводил эксперименты на обезьянах по
+              заражению сифилисом, разрабатывал профилактические протоколы. Его
+              работы по туберкулёзу помогли понять роль иммунных клеток в борьбе
+              с этой болезнью.
+            </div>
+            <div class="disc-year">1890–1910</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="awards">
+      <div class="container">
+        <div class="sec-header">
+          <div class="sec-num">05</div>
+          <div class="sec-line"></div>
+          <div class="sec-title">Нобелевская премия</div>
+        </div>
+
+        <div class="award-box">
+          <div class="award-label">
+            Нобелевская премия по физиологии и медицине · 1908
+          </div>
+          <div class="award-title">«За труды по иммунитету»</div>
+          <div class="award-body">
+            Мечников разделил высшую научную награду с немецким химиком
+            <strong>Паулем Эрлихом</strong> — своим многолетним научным
+            оппонентом. Эрлих разработал гуморальную теорию иммунитета (антитела
+            в плазме крови), а Мечников — клеточную (фагоциты). Нобелевский
+            комитет мудро решил отметить обе теории, оказавшиеся не
+            противоречащими, а взаимодополняющими друг друга. Вместе они
+            образуют полную картину иммунного ответа организма.
+          </div>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+          "
+        >
+          <div style="background: var(--bg2); padding: 2rem">
+            <div
+              style="
+                font-family: &quot;Space Mono&quot;, monospace;
+                font-size: 0.55rem;
+                color: var(--gold);
+                letter-spacing: 0.25em;
+                margin-bottom: 1rem;
+                text-transform: uppercase;
+              "
+            >
+              Клеточный иммунитет (Мечников)
+            </div>
+            <div
+              style="font-size: 0.95rem; line-height: 1.75; color: var(--muted)"
+            >
+              Фагоциты — нейтрофилы и макрофаги — физически поглощают и
+              уничтожают патогены. Мечников считал воспаление
+              <em>целебным</em> явлением. Его противники возражали, что это
+              «примитивное» объяснение. Время показало: он был прав.
+            </div>
+          </div>
+          <div style="background: var(--bg2); padding: 2rem">
+            <div
+              style="
+                font-family: &quot;Space Mono&quot;, monospace;
+                font-size: 0.55rem;
+                color: var(--gold);
+                letter-spacing: 0.25em;
+                margin-bottom: 1rem;
+                text-transform: uppercase;
+              "
+            >
+              Гуморальный иммунитет (Эрлих)
+            </div>
+            <div
+              style="font-size: 0.95rem; line-height: 1.75; color: var(--muted)"
+            >
+              Антитела (специфические молекулы-«ключи») циркулируют в плазме
+              крови и нейтрализуют патогены. Эрлих ввёл понятие рецепторов и
+              разработал теорию «боковых цепей». Оба механизма неразделимы в
+              современной иммунологии.
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="
+            margin-top: 3rem;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            background: var(--bg3);
+          "
+        >
+          <div
+            style="
+              font-family: &quot;Space Mono&quot;, monospace;
+              font-size: 0.6rem;
+              color: var(--gold);
+              letter-spacing: 0.25em;
+              margin-bottom: 1.5rem;
+              text-transform: uppercase;
+            "
+          >
+            Другие почести и награды
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: 1rem;
+            "
+          >
+            <div
+              style="
+                padding: 1.2rem;
+                border: 1px solid var(--border);
+                background: var(--bg2);
+              "
+            >
+              <div
+                style="
+                  font-size: 0.85rem;
+                  color: var(--text);
+                  margin-bottom: 0.4rem;
+                "
+              >
+                Медаль Копли
+              </div>
+              <div style="font-size: 0.75rem; color: var(--muted)">
+                Лондонское королевское общество, 1906
+              </div>
+            </div>
+            <div
+              style="
+                padding: 1.2rem;
+                border: 1px solid var(--border);
+                background: var(--bg2);
+              "
+            >
+              <div
+                style="
+                  font-size: 0.85rem;
+                  color: var(--text);
+                  margin-bottom: 0.4rem;
+                "
+              >
+                Орден Почётного легиона
+              </div>
+              <div style="font-size: 0.75rem; color: var(--muted)">
+                Французская Республика, 1900
+              </div>
+            </div>
+            <div
+              style="
+                padding: 1.2rem;
+                border: 1px solid var(--border);
+                background: var(--bg2);
+              "
+            >
+              <div
+                style="
+                  font-size: 0.85rem;
+                  color: var(--text);
+                  margin-bottom: 0.4rem;
+                "
+              >
+                Почётный доктор
+              </div>
+              <div style="font-size: 0.75rem; color: var(--muted)">
+                Университеты Кембриджа, Москвы, Харькова
+              </div>
+            </div>
+            <div
+              style="
+                padding: 1.2rem;
+                border: 1px solid var(--border);
+                background: var(--bg2);
+              "
+            >
+              <div
+                style="
+                  font-size: 0.85rem;
+                  color: var(--text);
+                  margin-bottom: 0.4rem;
+                "
+              >
+                Член АН
+              </div>
+              <div style="font-size: 0.75rem; color: var(--muted)">
+                Французская, Российская, Шведская академии наук
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section id="closing" style="padding: 6rem 0">
+      <div class="container" style="text-align: center">
+        <div
+          style="
+            font-family: &quot;Space Mono&quot;, monospace;
+            font-size: 0.6rem;
+            color: var(--gold);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+          "
+        >
+          Заключение
+        </div>
+        <div class="closing-text">
+          «Дайте мне достаточно времени — и я пойму природу человека настолько,
+          чтобы научить его жить сотню лет.»
+        </div>
+        <div
+          style="
+            margin-top: 1.5rem;
+            font-family: &quot;Space Mono&quot;, monospace;
+            font-size: 0.6rem;
+            color: var(--dim);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+          "
+        >
+          — Илья Мечников
+        </div>
+
+        <div class="divider" style="margin: 4rem auto; max-width: 400px"></div>
+
+        <div
+          style="
+            font-size: 1rem;
+            line-height: 1.85;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+          "
+        >
+          Человек, который смотрел через микроскоп на морских звёзд и увидел
+          механизм, защищающий всё живое на Земле. Учёный, чей скептицизм к
+          собственным результатам сочетался с несгибаемой верой в силу науки.
+          Философ, мечтавший победить смерть.
+        </div>
+
+        <div
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            border: 1px solid var(--border);
+            font-family: &quot;Space Mono&quot;, monospace;
+            font-size: 0.6rem;
+            color: var(--dim);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+          "
+        >
+          <span>1845</span>
+          <div
+            style="
+              width: 60px;
+              height: 1px;
+              background: linear-gradient(
+                to right,
+                transparent,
+                var(--gold),
+                transparent
+              );
+            "
+          ></div>
+          <span>Илья Мечников</span>
+          <div
+            style="
+              width: 60px;
+              height: 1px;
+              background: linear-gradient(to right, var(--gold), transparent);
+            "
+          ></div>
+          <span>1916</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-left">
+        Биографическая презентация · Илья Ильич Мечников
+      </div>
+      <div class="footer-right">Отец иммунологии</div>
+    </footer>
+
+    <script>
+      // Cursor
+      const cursor = document.getElementById("cursor");
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
+      document
+        .querySelectorAll("a, button, .disc-card, .tl-item, .legacy-list li")
+        .forEach((el) => {
+          el.addEventListener("mouseenter", () => cursor.classList.add("big"));
+          el.addEventListener("mouseleave", () =>
+            cursor.classList.remove("big"),
+          );
+        });
+
+      // Progress bar
+      const progress = document.getElementById("progress");
+      window.addEventListener("scroll", () => {
+        const pct =
+          (window.scrollY / (document.body.scrollHeight - window.innerHeight)) *
+          100;
+        progress.style.width = pct + "%";
+      });
+
+      // Nav dots
+      const sections = [
+        "hero",
+        "bio",
+        "science",
+        "fagocytosis",
+        "awards",
+        "legacy",
+      ];
+      const dots = document.querySelectorAll(".nav-dot");
+      dots.forEach((dot, i) => {
+        dot.addEventListener("click", () => {
+          const el = document.getElementById(sections[i]);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Intersection observer for sections
+      const sectionEls = document.querySelectorAll("section:not(#hero)");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.08 },
+      );
+      sectionEls.forEach((s) => io.observe(s));
+
+      // Timeline items
+      const tlItems = document.querySelectorAll(".tl-item");
+      const tlIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), 100);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      tlItems.forEach((item) => tlIo.observe(item));
+
+      // Legacy list
+      const legacyItems = document.querySelectorAll(".legacy-list li");
+      const liIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, idx) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), idx * 100);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      legacyItems.forEach((item, i) => {
+        item.style.transitionDelay = i * 0.08 + "s";
+        liIo.observe(item);
+      });
+
+      // Count-up animation
+      const countEls = document.querySelectorAll("[data-count]");
+      const countIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting && !e.target.dataset.done) {
+              e.target.dataset.done = "1";
+              const target = +e.target.dataset.count;
+              const duration = 1500;
+              const start = Date.now();
+              const startVal = 0;
+              const tick = () => {
+                const elapsed = Date.now() - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                e.target.textContent = Math.round(
+                  startVal + (target - startVal) * eased,
+                );
+                if (progress < 1) requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      countEls.forEach((el) => countIo.observe(el));
+
+      // Nav dot active state
+      const allSectionEls = document.querySelectorAll("section");
+      const navIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const id = e.target.id;
+              const idx = sections.indexOf(id);
+              if (idx !== -1) {
+                dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+              }
+            }
+          });
+        },
+        { threshold: 0.4 },
+      );
+      allSectionEls.forEach((s) => navIo.observe(s));
+
+      // Particle system
+      const canvas = document.getElementById("particles");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener("resize", resize);
+      for (let i = 0; i < 60; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.5 + 0.3,
+          vx: (Math.random() - 0.5) * 0.2,
+          vy: (Math.random() - 0.5) * 0.2,
+          alpha: Math.random() * 0.5 + 0.1,
+        });
+      }
+      const animParticles = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(201,168,76,${p.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animParticles);
+      };
+      animParticles();
+    </script>
+  </body>
+</html>
